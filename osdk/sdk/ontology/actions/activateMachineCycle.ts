@@ -1,0 +1,202 @@
+import type {
+  ActionDefinition,
+  ActionMetadata,
+  ActionParam,
+  ActionReturnTypeForOptions,
+  ApplyActionOptions,
+  ApplyBatchActionOptions,
+} from '@osdk/client';
+import { $osdkMetadata } from '../../OntologyMetadata.js';
+
+export namespace activateMachineCycle {
+  // Represents the definition of the parameters for the action
+  export type ParamsDefinition = {
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    cycleId: {
+      displayName: 'CycleId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    durationMinutes: {
+      displayName: 'DurationMinutes';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    revenueId: {
+      displayName: 'RevenueId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    selectedProgram: {
+      displayName: 'SelectedProgram';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    status: {
+      displayName: 'Status';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    tokenId: {
+      displayName: 'TokenId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+  };
+
+  /**
+   * Start a new wash cycle on a machine using a redeemed coin token.
+   */
+  export interface Params {
+    readonly completedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly cycleId: ActionParam.PrimitiveType<'string'>;
+
+    readonly durationMinutes?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly revenueId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly selectedProgram: ActionParam.PrimitiveType<'string'>;
+
+    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly tokenId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+  }
+
+  // Represents a fqn of the action
+  export interface Signatures {
+    /**
+     * Start a new wash cycle on a machine using a redeemed coin token.
+     */
+    applyAction<OP extends ApplyActionOptions>(
+      args: activateMachineCycle.Params,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+
+    batchApplyAction<OP extends ApplyBatchActionOptions>(
+      args: ReadonlyArray<activateMachineCycle.Params>,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+  }
+}
+
+/**
+ * Start a new wash cycle on a machine using a redeemed coin token.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} completedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} cycleId
+ * @param {ActionParam.PrimitiveType<"integer">} [durationMinutes]
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [revenueId]
+ * @param {ActionParam.PrimitiveType<"string">} selectedProgram
+ * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
+ * @param {ActionParam.PrimitiveType<"string">} [status]
+ * @param {ActionParam.PrimitiveType<"string">} [tokenId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ */
+export interface activateMachineCycle extends ActionDefinition<activateMachineCycle.Signatures> {
+  __DefinitionMetadata?: {
+    apiName: 'activateMachineCycle';
+    description: 'Start a new wash cycle on a machine using a redeemed coin token.';
+    displayName: 'Activate Machine Cycle';
+    modifiedEntities: {
+      WashCycle: {
+        created: true;
+        modified: false;
+      };
+    };
+    parameters: activateMachineCycle.ParamsDefinition;
+    rid: 'ri.action.activate-machine-cycle';
+    status: 'ACTIVE';
+    type: 'action';
+    unsanitizedApiName: 'activate-machine-cycle';
+
+    signatures: activateMachineCycle.Signatures;
+  };
+  apiName: 'activateMachineCycle';
+  type: 'action';
+  unsanitizedApiName: 'activate-machine-cycle';
+  osdkMetadata: typeof $osdkMetadata;
+}
+
+export const activateMachineCycle: activateMachineCycle = {
+  apiName: 'activateMachineCycle',
+  type: 'action',
+  unsanitizedApiName: 'activate-machine-cycle',
+  osdkMetadata: $osdkMetadata,
+};
