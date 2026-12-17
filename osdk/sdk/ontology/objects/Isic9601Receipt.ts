@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LaundryFacility } from './LaundryFacility.js';
-import type { WashCycle } from './WashCycle.js';
-import type { MaintenanceLog } from './MaintenanceLog.js';
+import type { Isic9601SchemeEntry } from './Isic9601SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,48 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WashMachine {
+export namespace Isic9601Receipt {
   export type PropertyKeys =
-    | 'capacityKg'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'cycleId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'installLocation'
-    | 'isOperational'
-    | 'lastMaintenanceAt'
-    | 'logId'
-    | 'machineId'
-    | 'machineType'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly installedMachines: LaundryFacility.ObjectSet;
-    readonly operatingMachine: $SingleLinkAccessor<WashCycle>;
-    readonly servicedMachine: $SingleLinkAccessor<MaintenanceLog>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9601SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityKg'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityKg: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CycleId'
-     */
-    readonly cycleId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,39 +70,39 @@ export namespace WashMachine {
     /**
      *   property status: active
      *
-     *   display name: 'InstallLocation'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly installLocation: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'ReceiptId'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastMaintenanceAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LogId'
+     *   display name: 'RootCid'
      */
-    readonly logId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MachineId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly machineId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MachineType'
+     *   display name: 'StorageBackend'
      */
-    readonly machineType: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -125,38 +115,44 @@ export namespace WashMachine {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WashMachine, WashMachine.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9601Receipt, Isic9601Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WashMachine.Props = keyof WashMachine.Props,
-  > = $Osdk.Instance<WashMachine, OPTIONS, K>;
+    K extends keyof Isic9601Receipt.Props = keyof Isic9601Receipt.Props,
+  > = $Osdk.Instance<Isic9601Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WashMachine.Props = keyof WashMachine.Props,
+    K extends keyof Isic9601Receipt.Props = keyof Isic9601Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WashMachine extends $ObjectTypeDefinition {
+export interface Isic9601Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WashMachine';
-  primaryKeyApiName: 'machineId';
+  apiName: 'Isic9601Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WashMachine.ObjectSet;
-    props: WashMachine.Props;
-    linksType: WashMachine.Links;
-    strictProps: WashMachine.StrictProps;
-    requiredProps: 'machineId';
-    apiName: 'WashMachine';
-    description: 'A physical coin-operated washing or drying machine installed at the facility.';
-    displayName: 'Wash Machine';
+    objectSet: Isic9601Receipt.ObjectSet;
+    props: Isic9601Receipt.Props;
+    linksType: Isic9601Receipt.Links;
+    strictProps: Isic9601Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic9601Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-9601.';
+    displayName: 'ISIC-9601 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,38 +160,30 @@ export interface WashMachine extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      installedMachines: $ObjectMetadata.Link<LaundryFacility, true>;
-      operatingMachine: $ObjectMetadata.Link<WashCycle, false>;
-      servicedMachine: $ObjectMetadata.Link<MaintenanceLog, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic9601SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'machineId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityKg'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityKg: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CycleId'
-       */
-      cycleId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,39 +205,39 @@ export interface WashMachine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstallLocation'
+       *   display name: 'OntologyVerificationState'
        */
-      installLocation: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'ReceiptId'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastMaintenanceAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LogId'
+       *   display name: 'RootCid'
        */
-      logId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MachineId'
+       *   display name: 'SchemeEntryId'
        */
-      machineId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MachineType'
+       *   display name: 'StorageBackend'
        */
-      machineType: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,22 +250,28 @@ export interface WashMachine extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.WashMachine';
+    rid: 'ri.Isic9601Receipt';
     status: 'ACTIVE';
-    titleProperty: 'machineId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WashMachine = {
+export const Isic9601Receipt = {
   type: 'object',
-  apiName: 'WashMachine',
+  apiName: 'Isic9601Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'machineId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WashMachine',
+    rid: 'ri.Isic9601Receipt',
   },
-} satisfies WashMachine & { internalDoNotUseMetadata: { rid: string } } as WashMachine;
+} satisfies Isic9601Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic9601Receipt;

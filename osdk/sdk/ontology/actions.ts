@@ -1,5 +1,3 @@
-export { activateMachineCycle } from './actions/activateMachineCycle.js';
-export { completeWashCycle } from './actions/completeWashCycle.js';
-export { deactivateMachine } from './actions/deactivateMachine.js';
-export { logMachineMaintenance } from './actions/logMachineMaintenance.js';
-export { reconcileRevenue } from './actions/reconcileRevenue.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

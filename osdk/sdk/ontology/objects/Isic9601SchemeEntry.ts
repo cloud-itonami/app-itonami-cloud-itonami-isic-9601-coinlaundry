@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WashMachine } from './WashMachine.js';
-import type { CoinToken } from './CoinToken.js';
-import type { RevenueRecord } from './RevenueRecord.js';
+import type { Isic9601ConceptNode } from './Isic9601ConceptNode.js';
+import type { Isic9601Receipt } from './Isic9601Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,54 +18,55 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WashCycle {
+export namespace Isic9601SchemeEntry {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
-    | 'cycleId'
-    | 'durationMinutes'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'revenueId'
-    | 'selectedProgram'
-    | 'startedAt'
-    | 'status'
-    | 'tokenId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly executedCycles: WashMachine.ObjectSet;
-    readonly originatingCycle: $SingleLinkAccessor<RevenueRecord>;
-    readonly sourceToken: $SingleLinkAccessor<CoinToken>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic9601ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic9601Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CycleId'
-     */
-    readonly cycleId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'DurationMinutes'
-     */
-    readonly durationMinutes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -86,33 +88,33 @@ export namespace WashCycle {
     /**
      *   property status: active
      *
-     *   display name: 'RevenueId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly revenueId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SelectedProgram'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly selectedProgram: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RevisionLabel'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'SchemeCode'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TokenId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly tokenId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -128,35 +130,35 @@ export namespace WashCycle {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WashCycle, WashCycle.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9601SchemeEntry, Isic9601SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WashCycle.Props = keyof WashCycle.Props,
-  > = $Osdk.Instance<WashCycle, OPTIONS, K>;
+    K extends keyof Isic9601SchemeEntry.Props = keyof Isic9601SchemeEntry.Props,
+  > = $Osdk.Instance<Isic9601SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WashCycle.Props = keyof WashCycle.Props,
+    K extends keyof Isic9601SchemeEntry.Props = keyof Isic9601SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WashCycle extends $ObjectTypeDefinition {
+export interface Isic9601SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WashCycle';
-  primaryKeyApiName: 'cycleId';
+  apiName: 'Isic9601SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WashCycle.ObjectSet;
-    props: WashCycle.Props;
-    linksType: WashCycle.Links;
-    strictProps: WashCycle.StrictProps;
-    requiredProps: 'cycleId';
-    apiName: 'WashCycle';
-    description: 'A single wash or dry cycle executed on a machine, tracked from start to completion.';
-    displayName: 'Wash Cycle';
+    objectSet: Isic9601SchemeEntry.ObjectSet;
+    props: Isic9601SchemeEntry.Props;
+    linksType: Isic9601SchemeEntry.Links;
+    strictProps: Isic9601SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic9601SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-9601).';
+    displayName: 'ISIC-9601 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,44 +166,45 @@ export interface WashCycle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      executedCycles: $ObjectMetadata.Link<WashMachine, true>;
-      originatingCycle: $ObjectMetadata.Link<RevenueRecord, false>;
-      sourceToken: $ObjectMetadata.Link<CoinToken, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic9601ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic9601Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'cycleId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalParentScheme'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CycleId'
-       */
-      cycleId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DurationMinutes'
-       */
-      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,33 +226,33 @@ export interface WashCycle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RevenueId'
+       *   display name: 'OntologyVerificationState'
        */
-      revenueId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SelectedProgram'
+       *   display name: 'RepositoryAnchorId'
        */
-      selectedProgram: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RevisionLabel'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'SchemeCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TokenId'
+       *   display name: 'SchemeEntryId'
        */
-      tokenId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -263,21 +266,21 @@ export interface WashCycle extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.WashCycle';
+    rid: 'ri.Isic9601SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'cycleId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WashCycle = {
+export const Isic9601SchemeEntry = {
   type: 'object',
-  apiName: 'WashCycle',
+  apiName: 'Isic9601SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'cycleId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WashCycle',
+    rid: 'ri.Isic9601SchemeEntry',
   },
-} satisfies WashCycle & { internalDoNotUseMetadata: { rid: string } } as WashCycle;
+} satisfies Isic9601SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic9601SchemeEntry;
