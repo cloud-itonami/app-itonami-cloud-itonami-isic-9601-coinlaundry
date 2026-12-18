@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WashCycle } from './WashCycle.js';
+import type { Isic9601ConceptNode } from './Isic9601ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,37 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RevenueRecord {
+export namespace Isic9601CrosswalkEdge {
   export type PropertyKeys =
-    | 'amountYen'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReconciled'
-    | 'paymentMethod'
-    | 'recordedAt'
-    | 'revenueId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly associatedCycles: WashCycle.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic9601ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AmountYen'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly amountYen: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -67,27 +82,33 @@ export namespace RevenueRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsReconciled'
+     *   display name: 'MappingRelation'
      */
-    readonly isReconciled: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PaymentMethod'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly paymentMethod: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevenueId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly revenueId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace RevenueRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RevenueRecord, RevenueRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9601CrosswalkEdge, Isic9601CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RevenueRecord.Props = keyof RevenueRecord.Props,
-  > = $Osdk.Instance<RevenueRecord, OPTIONS, K>;
+    K extends keyof Isic9601CrosswalkEdge.Props = keyof Isic9601CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic9601CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RevenueRecord.Props = keyof RevenueRecord.Props,
+    K extends keyof Isic9601CrosswalkEdge.Props = keyof Isic9601CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RevenueRecord extends $ObjectTypeDefinition {
+export interface Isic9601CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RevenueRecord';
-  primaryKeyApiName: 'revenueId';
+  apiName: 'Isic9601CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RevenueRecord.ObjectSet;
-    props: RevenueRecord.Props;
-    linksType: RevenueRecord.Links;
-    strictProps: RevenueRecord.StrictProps;
-    requiredProps: 'revenueId';
-    apiName: 'RevenueRecord';
-    description: 'Aggregated or individual revenue entry from coin/token redemption at a facility.';
-    displayName: 'Revenue Record';
+    objectSet: Isic9601CrosswalkEdge.ObjectSet;
+    props: Isic9601CrosswalkEdge.Props;
+    linksType: Isic9601CrosswalkEdge.Links;
+    strictProps: Isic9601CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic9601CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-9601 concepts to external registries.';
+    displayName: 'ISIC-9601 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,30 +160,42 @@ export interface RevenueRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      associatedCycles: $ObjectMetadata.Link<WashCycle, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic9601ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'revenueId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AmountYen'
+       *   display name: 'CanonicalTargetId'
        */
-      amountYen: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +217,33 @@ export interface RevenueRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReconciled'
+       *   display name: 'MappingRelation'
        */
-      isReconciled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PaymentMethod'
+       *   display name: 'OntologyVerificationState'
        */
-      paymentMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevenueId'
+       *   display name: 'TargetConceptCode'
        */
-      revenueId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface RevenueRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RevenueRecord';
+    rid: 'ri.Isic9601CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'revenueId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RevenueRecord = {
+export const Isic9601CrosswalkEdge = {
   type: 'object',
-  apiName: 'RevenueRecord',
+  apiName: 'Isic9601CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'revenueId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RevenueRecord',
+    rid: 'ri.Isic9601CrosswalkEdge',
   },
-} satisfies RevenueRecord & { internalDoNotUseMetadata: { rid: string } } as RevenueRecord;
+} satisfies Isic9601CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic9601CrosswalkEdge;
